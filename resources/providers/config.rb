@@ -368,7 +368,10 @@ action :add do
       notifies :restart, 'service[rb-workers]', :delayed unless node['redborder']['leader_configuring']
     end
 
+    # without passwords/db_redborder (e.g. the data bag key not rendered) the file would get empty credentials
+    Chef::Log.warn('webui: passwords/db_redborder not readable, database.yml left unchanged') unless db_username_redborder
     openbao_secret_file 'webui-database' do
+      only_if { db_username_redborder && db_hostname_redborder }
       source 'database.yml.erb'
       cookbook 'webui'
       variables(db_name_redborder: db_name_redborder, db_hostname_redborder: db_hostname_redborder,
