@@ -1,6 +1,14 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 6.0.0
+
+  - Miguel Negrón
+    - [217e705] Merge pull request #143 from redBorder/improvement/#27293_minio_to_seaweed
+  - manegron
+    - [217e705] Merge pull request #143 from redBorder/improvement/#27293_minio_to_seaweed
+    - [7fdcd53] Swap minio by seaweed
+
 ## 5.0.0
 
   - Miguel Negrón
