@@ -1,6 +1,14 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 6.0.1
+
+  - Miguel Negrón
+    - [a212dd5] Merge pull request #145 from redBorder/bugfix/#27416_webui_log_owner
+  - manegron
+    - [a212dd5] Merge pull request #145 from redBorder/bugfix/#27416_webui_log_owner
+    - [353296d] Update config.rb
+
 ## 6.0.0
 
   - Miguel Negrón
