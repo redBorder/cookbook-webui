@@ -676,14 +676,15 @@ action :add do
       action :nothing
     end
 
+    # The rake tasks run as root create the missing log files of Rails as root,
+    # and then the webui workers (user webui) cannot open them and die at boot
+    # (e.g. log/error.log on a manager that has just joined the cluster)
     bash 'clean_assets' do
       ignore_failure false
-      code execute_rake_task(
-        'assets:clean[0]',
-        'install-redborder-assets.log',
-        '/root',
-        { 'RAILS_ENV' => 'production' }
-      )
+      code <<-EOH
+        #{execute_rake_task('assets:clean[0]', 'install-redborder-assets.log', '/root', { 'RAILS_ENV' => 'production' })}
+        chown #{user}:#{group} /var/www/rb-rails/log/*.log
+      EOH
       user 'root'
       group 'root'
       action :nothing
@@ -742,12 +743,10 @@ action :add do
 
     bash 'manage_delayed_jobs' do
       ignore_failure false
-      code execute_rake_task(
-        'redBorder:manage_jobs',
-        'redborder-worker-logs.log',
-        web_dir,
-        { 'RAILS_ENV' => 'production' }
-      )
+      code <<-EOH
+        #{execute_rake_task('redBorder:manage_jobs', 'redborder-worker-logs.log', web_dir, { 'RAILS_ENV' => 'production' })}
+        chown #{user}:#{group} /var/www/rb-rails/log/*.log
+      EOH
       only_if { !node['redborder']['leader_configuring'] }
       user 'root'
       group 'root'
