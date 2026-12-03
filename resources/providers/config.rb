@@ -925,45 +925,6 @@ action :remove do
   end
 end
 
-action :register do
-  begin
-    unless node['webui']['registered']
-      query = {}
-      query['ID'] = "webui-#{node['hostname']}"
-      query['Name'] = 'webui'
-      query['Address'] = "#{node['ipaddress']}"
-      query['Port'] = 443
-      json_query = Chef::JSONCompat.to_json(query)
-
-      execute 'Register service in consul' do
-        command "curl -X PUT http://localhost:8500/v1/agent/service/register -d '#{json_query}' &>/dev/null"
-        action :nothing
-      end.run_action(:run)
-
-      node.normal['webui']['registered'] = true
-      Chef::Log.info('Webui service has been registered to consul')
-    end
-  rescue => e
-    Chef::Log.error(e.message)
-  end
-end
-
-action :deregister do
-  begin
-    if node['webui']['registered']
-      execute 'Deregister service in consul' do
-        command "curl -X PUT http://localhost:8500/v1/agent/service/deregister/webui-#{node['hostname']} &>/dev/null"
-        action :nothing
-      end.run_action(:run)
-
-      node.normal['webui']['registered'] = false
-      Chef::Log.info('Webui service has been deregistered from consul')
-    end
-  rescue => e
-    Chef::Log.error(e.message)
-  end
-end
-
 action :configure_rsa do
   begin
     rsa_pem = data_bag_item('certs', 'rsa_pem')
