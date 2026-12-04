@@ -1,6 +1,22 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 6.0.1
+
+  - Miguel Negrón
+    - [a212dd5] Merge pull request #145 from redBorder/bugfix/#27416_webui_log_owner
+  - manegron
+    - [a212dd5] Merge pull request #145 from redBorder/bugfix/#27416_webui_log_owner
+    - [353296d] Update config.rb
+
+## 6.0.0
+
+  - Miguel Negrón
+    - [217e705] Merge pull request #143 from redBorder/improvement/#27293_minio_to_seaweed
+  - manegron
+    - [217e705] Merge pull request #143 from redBorder/improvement/#27293_minio_to_seaweed
+    - [7fdcd53] Swap minio by seaweed
+
 ## 5.0.0
 
   - Miguel Negrón
