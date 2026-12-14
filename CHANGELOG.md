@@ -1,6 +1,11 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 6.1.0
+
+  - aguzman
+    - [42fc060] Improvement #27282 Add api_allow_query_token to redborder_config.yml
+
 ## 6.0.1
 
   - Miguel Negrón

@@ -411,7 +411,9 @@ action :add do
       cookbook 'webui'
       variables(cdomain: cdomain,
                 webui_secret_token: webui_secret_token,
-                auth_mode: auth_mode)
+                auth_mode: auth_mode,
+                # The API accepts the deprecated ?auth_token= query parameter unless the node attribute is '0'
+                api_allow_query_token: node['redborder']['api_allow_query_token'].to_s != '0')
       notifies :restart, 'service[webui]', :delayed unless node['redborder']['leader_configuring']
       notifies :restart, 'service[rb-workers]', :delayed unless node['redborder']['leader_configuring']
     end
