@@ -1,6 +1,16 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.0.0
+
+  - Miguel Negrón
+    - [876a614] Merge pull request #144 from redBorder/improvement/#27292_remove_consul
+  - manegron
+    - [876a614] Merge pull request #144 from redBorder/improvement/#27292_remove_consul
+    - [4eae656] Merge branch 'development' into improvement/#27292_remove_consul
+    - [d7b4134] Merge branch 'development' into improvement/#27292_remove_consul
+    - [684c402] Remove consul dependencies
+
 ## 6.1.0
 
   - aguzman
