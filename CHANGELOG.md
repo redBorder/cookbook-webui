@@ -1,6 +1,14 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.1.0
+
+  - Miguel Negrón
+    - [32b7424] Merge pull request #148 from redBorder/improvement/webui_managers_yml
+  - manegron
+    - [32b7424] Merge pull request #148 from redBorder/improvement/webui_managers_yml
+    - [617809a] Write config/managers.yml for the webui with the names of the managers
+
 ## 7.0.0
 
   - Miguel Negrón
