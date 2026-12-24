@@ -1,6 +1,17 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.1.1
+
+  - Miguel Negrón
+    - [035ed6e] Merge pull request #150 from redBorder/bugfix/optional_data_bag_item_decrypt
+    - [d79235c] Merge pull request #149 from redBorder/improvement/optional_data_bag_items
+  - manegron
+    - [035ed6e] Merge pull request #150 from redBorder/bugfix/optional_data_bag_item_decrypt
+    - [6783b4d] Decrypt optional data bag items inside optional_data_bag_item
+    - [d79235c] Merge pull request #149 from redBorder/improvement/optional_data_bag_items
+    - [b39b72e] Load optional data bag items without misleading errors
+
 ## 7.1.0
 
   - Miguel Negrón
