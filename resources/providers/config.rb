@@ -28,6 +28,7 @@ action :add do
     web_dir = new_resource.web_dir
     s3_secrets = new_resource.s3_secrets
     s3_malware_secrets = new_resource.s3_malware_secrets
+    managers = new_resource.managers
     aerospike_ips = new_resource.aerospike_ips
     aerospike_port = new_resource.aerospike_port
     drill_port = new_resource.drill_port
@@ -457,6 +458,20 @@ action :add do
       retries 2
       cookbook 'webui'
       notifies :restart, 'service[webui]', :delayed unless node['redborder']['leader_configuring']
+    end
+
+    # Names of the managers, used by the filters of the monitor and malware
+    # modules. Read on every request (no restart): without it the web asks Chef
+    # for every manager node each time.
+    template '/var/www/rb-rails/config/managers.yml' do
+      source 'managers.yml.erb'
+      owner user
+      group group
+      mode '0644'
+      retries 2
+      cookbook 'webui'
+      variables(managers: managers)
+      action managers.empty? ? :delete : :create
     end
 
     template '/var/www/rb-rails/config/modules.yml' do
