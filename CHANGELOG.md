@@ -1,6 +1,14 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.2.0
+
+  - Miguel Negrón
+    - [174c8bb] Merge pull request #151 from redBorder/improvement/rb_workers_watchdog_timer
+  - manegron
+    - [174c8bb] Merge pull request #151 from redBorder/improvement/rb_workers_watchdog_timer
+    - [ef1d4b6] Run the rb-workers watchdog from a systemd timer instead of chef-client
+
 ## 7.1.1
 
   - Miguel Negrón
