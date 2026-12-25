@@ -4,6 +4,9 @@ module Webui
     # ruby of the platform is a different one, so it has to be named
     WEBUI_RVM_RUBY = 'ruby-3.4.11@web'.freeze
 
+    # Watchdog of the rb-workers, run by rb-workers-watchdog.timer
+    RB_WORKERS_WATCHDOG = '/usr/lib/redborder/bin/rb_workers_watchdog.sh'.freeze
+
     require 'openssl'
     require 'resolv'
     require 'base64'
