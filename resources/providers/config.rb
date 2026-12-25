@@ -758,16 +758,45 @@ action :add do
       action :nothing
     end
 
-    bash 'manage_delayed_jobs' do
-      ignore_failure false
-      code <<-EOH
+    # Watchdog of the rb-workers (rake redBorder:manage_jobs: it deletes the jobs locked by
+    # dead workers and restarts the workers when the queue is empty). It runs from a systemd
+    # timer every 10 minutes and not in the chef-client run: booting rails for it took some
+    # 14 s of every run, and when it restarted the workers it waited 30 s more
+    file RB_WORKERS_WATCHDOG do
+      content <<~SH
+        #!/bin/bash
+        # Managed by chef (cookbook webui): watchdog of the rb-workers, run by rb-workers-watchdog.timer
         #{execute_rake_task('redBorder:manage_jobs', 'redborder-worker-logs.log', web_dir, { 'RAILS_ENV' => 'production' })}
         chown #{user}:#{group} /var/www/rb-rails/log/*.log
-      EOH
-      only_if { !node['redborder']['leader_configuring'] }
-      user 'root'
+      SH
+      owner 'root'
       group 'root'
-      action :run
+      mode '0755'
+    end
+
+    systemd_unit 'rb-workers-watchdog.service' do
+      content(Unit: {
+                Description: 'redborder watchdog of the rb-workers webui service',
+                After: 'rb-workers.service',
+              },
+              Service: {
+                Type: 'oneshot',
+                # Not when the workers were stopped on purpose (e.g. leader_configuring)
+                ExecCondition: '/usr/bin/systemctl is-active --quiet rb-workers',
+                ExecStart: RB_WORKERS_WATCHDOG,
+              })
+      action :create
+    end
+
+    systemd_unit 'rb-workers-watchdog.timer' do
+      content(Unit: { Description: 'Run the watchdog of the rb-workers every 10 minutes' },
+              Timer: { OnBootSec: '10min', OnUnitActiveSec: '10min' },
+              Install: { WantedBy: 'timers.target' })
+      if node['redborder']['leader_configuring']
+        action [:create, :disable, :stop]
+      else
+        action [:create, :enable, :start]
+      end
     end
 
     bash 'mibs_export' do
@@ -934,6 +963,11 @@ action :remove do
       service_name 'rb-workers'
       supports stop: true, disable: true
       action [:stop, :disable]
+    end
+
+    systemd_unit 'rb-workers-watchdog.timer' do
+      action [:stop, :disable]
+      only_if { ::File.exist?('/etc/systemd/system/rb-workers-watchdog.timer') }
     end
 
     Chef::Log.info('Webui cookbook has been processed')
