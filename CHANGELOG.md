@@ -1,6 +1,14 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.3.0
+
+  - Miguel Negrón
+    - [0e87c7c] Merge pull request #152 from redBorder/improvement/remove_dittoc
+  - manegron
+    - [0e87c7c] Merge pull request #152 from redBorder/improvement/remove_dittoc
+    - [5f421a2] Do not run dittoc after installing or updating the webui
+
 ## 7.2.0
 
   - Miguel Negrón
