@@ -47,7 +47,6 @@ action :add do
 
     dnf_package 'redborder-webui' do
       action :install
-      notifies :run, 'bash[run_ditto]', :delayed
       notifies :run, 'bash[db_migrate]', :delayed
       notifies :run, 'bash[db_migrate_modules]', :delayed
       notifies :run, 'bash[assets_precompile]', :delayed
@@ -61,7 +60,6 @@ action :add do
 
     dnf_package 'redborder-webui' do
       action :upgrade
-      notifies :run, 'bash[run_ditto]', :delayed
       notifies :run, 'bash[db_migrate]', :delayed
       notifies :run, 'bash[db_migrate_modules]', :delayed
       notifies :run, 'bash[db_seed]', :delayed
@@ -94,7 +92,6 @@ action :add do
 
     execute 'upgrade redborder-webui' do
       command 'echo $(date) >> /root/.upgrade-redborder-webui-date'
-      notifies :run, 'bash[run_ditto]', :delayed
       notifies :run, 'bash[db_migrate]', :delayed
       notifies :run, 'bash[db_migrate_modules]', :delayed
       notifies :run, 'bash[db_seed]', :delayed
@@ -626,21 +623,6 @@ action :add do
     end
 
     # RAKE TASKS and OTHERS
-    bash 'run_ditto' do
-      ignore_failure false
-      code <<-EOH
-          source /etc/profile.d/rvm.sh
-          export HOME=/var/www/rb-rails
-          pushd /var/www/rb-rails &>/dev/null
-          echo "### `date` - COMMAND: dittoc -r -o -f --allow-views ENTERPRISE /var/www/rb-rails/" &>>/var/www/rb-rails/log/install-redborder-ditto.log
-          rvm #{WEBUI_RVM_RUBY} do dittoc -r -o -f --allow-views ENTERPRISE /var/www/rb-rails/ &>>/var/www/rb-rails/log/install-redborder-ditto.log
-          popd &>/dev/null
-        EOH
-      user user
-      group group
-      action :nothing
-    end
-
     bash 'db_migrate' do
       ignore_failure false
       code execute_rake_task(
