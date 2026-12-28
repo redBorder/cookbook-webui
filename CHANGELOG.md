@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.3.3
+
+  - Miguel Negrón
+    - [51ea189] Merge pull request #155 from redBorder/bugfix/#27818_webui_logs_var_log_t
+  - manegron
+    - [51ea189] Label the webui logs as var_log_t: the webui cannot write httpd_log_t
+
 ## 7.3.2
 
   - Miguel Negrón
