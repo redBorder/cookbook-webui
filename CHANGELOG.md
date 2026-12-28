@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.4.0
+
+  - Miguel Negrón
+    - [523a83c] Merge pull request #158 from redBorder/improvement/#27847_ti_redis
+  - manegron
+    - [22ccb52] Write the Redis config of the webui
+
 ## 7.3.4
 
   - Miguel Negrón

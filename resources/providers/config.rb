@@ -437,6 +437,29 @@ action :add do
       notifies :restart, 'service[webui]', :delayed unless node['redborder']['leader_configuring']
     end
 
+    # Redis of the managers (threat intelligence indicators, read by vortex)
+    begin
+      redis_secrets = data_bag_item('passwords', 'redis').to_hash
+    rescue
+      redis_secrets = {}
+    end
+
+    template '/var/www/rb-rails/config/redis_config.yml' do
+      source 'redis_config.yml.erb'
+      owner user
+      group group
+      mode '0640'
+      retries 2
+      cookbook 'webui'
+      sensitive true
+      variables(redis_hosts: Array(node.dig('redborder', 'managers_per_services', 'redis')),
+                redis_port: node.dig('redis', 'port') || 26379,
+                redis_sentinel_port: node.dig('redis', 'sentinel_port') || 26380,
+                redis_password: redis_secrets['pass'].to_s)
+      notifies :restart, 'service[webui]', :delayed unless node['redborder']['leader_configuring']
+      notifies :restart, 'service[rb-workers]', :delayed unless node['redborder']['leader_configuring']
+    end
+
     template '/var/www/rb-rails/config/plugins_config.yml' do
       source 'plugins_config.yml.erb'
       owner user
