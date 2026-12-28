@@ -603,12 +603,14 @@ action :add do
 
     # Under /var/www the logs get httpd_sys_content_t, which logrotate (in
     # logrotate_t) cannot remove: it then fails before rotating them and they
-    # grow without limit. httpd_log_t is the type of the web logs.
+    # grow without limit. var_log_t can be written by the webui and the
+    # workers (they run in init_t, which cannot write httpd_log_t) and
+    # rotated by logrotate. The rule is changed where 7.3.2 set httpd_log_t.
     log_fcontext = '/var/www/rb-rails/log(/.*)?'
     execute 'selinux_fcontext_webui_logs' do
-      command "semanage fcontext -a -t httpd_log_t '#{log_fcontext}'"
+      command "semanage fcontext -m -t var_log_t '#{log_fcontext}' || semanage fcontext -a -t var_log_t '#{log_fcontext}'"
       only_if 'selinuxenabled'
-      not_if "semanage fcontext -l -C | grep -qF '#{log_fcontext}'"
+      not_if "semanage fcontext -l -C | grep -F '#{log_fcontext}' | grep -q ':var_log_t:'"
     end
 
     execute 'selinux_restorecon_webui_logs' do
