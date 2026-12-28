@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.3.1
+
+  - Miguel Negrón
+    - [bc7e8a0] Merge pull request #153 from redBorder/feature/sbom
+  - manegron
+    - [bc7e8a0] Generate the SBOM and the vulnerability report of each release
+
 ## 7.3.0
 
   - Miguel Negrón
