@@ -601,6 +601,21 @@ action :add do
       recursive true
     end
 
+    # Under /var/www the logs get httpd_sys_content_t, which logrotate (in
+    # logrotate_t) cannot remove: it then fails before rotating them and they
+    # grow without limit. httpd_log_t is the type of the web logs.
+    log_fcontext = '/var/www/rb-rails/log(/.*)?'
+    execute 'selinux_fcontext_webui_logs' do
+      command "semanage fcontext -a -t httpd_log_t '#{log_fcontext}'"
+      only_if 'selinuxenabled'
+      not_if "semanage fcontext -l -C | grep -qF '#{log_fcontext}'"
+    end
+
+    execute 'selinux_restorecon_webui_logs' do
+      command 'restorecon -R /var/www/rb-rails/log'
+      only_if 'selinuxenabled && [ -n "$(restorecon -Rn -v /var/www/rb-rails/log)" ]'
+    end
+
     # DASHBOARDS
     directory '/var/www/rb-rails/files/dashboards' do
       owner user
