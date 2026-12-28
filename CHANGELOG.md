@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.3.4
+
+  - Miguel Negrón
+    - [87a78e4] Merge pull request #157 from redBorder/bugfix/#27837_restart_after_update
+  - manegron
+    - [87a78e4] Restart the webui and the workers after an update of redborder-webui
+
 ## 7.3.3
 
   - Miguel Negrón
