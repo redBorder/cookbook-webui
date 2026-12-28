@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.3.2
+
+  - Miguel Negrón
+    - [82f55ac] Merge pull request #154 from redBorder/bugfix/#27818_webui_logs_selinux_label
+  - manegron
+    - [82f55ac] Label the webui logs as httpd_log_t so logrotate can rotate them
+
 ## 7.3.1
 
   - Miguel Negrón
