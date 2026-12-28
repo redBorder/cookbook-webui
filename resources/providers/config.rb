@@ -715,6 +715,12 @@ action :add do
       user 'root'
       group 'root'
       action :nothing
+      # It only runs after an install or an update of redborder-webui: the
+      # running webui (code and asset manifest) and workers are the previous
+      # ones until restarted. The config templates do not change on updates
+      # anymore (the package keeps them), so nothing else restarts them.
+      notifies :restart, 'service[webui]', :delayed unless node['redborder']['leader_configuring']
+      notifies :restart, 'service[rb-workers]', :delayed unless node['redborder']['leader_configuring']
     end
 
     bash 'redBorder_generate_server_key' do
