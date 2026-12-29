@@ -437,6 +437,29 @@ action :add do
       notifies :restart, 'service[webui]', :delayed unless node['redborder']['leader_configuring']
     end
 
+    # Redis of the managers (threat intelligence indicators, read by vortex)
+    begin
+      redis_secrets = data_bag_item('passwords', 'redis').to_hash
+    rescue
+      redis_secrets = {}
+    end
+
+    template '/var/www/rb-rails/config/redis_config.yml' do
+      source 'redis_config.yml.erb'
+      owner user
+      group group
+      mode '0640'
+      retries 2
+      cookbook 'webui'
+      sensitive true
+      variables(redis_hosts: Array(node.dig('redborder', 'managers_per_services', 'redis')),
+                redis_port: node.dig('redis', 'port') || 26379,
+                redis_sentinel_port: node.dig('redis', 'sentinel_port') || 26380,
+                redis_password: redis_secrets['pass'].to_s)
+      notifies :restart, 'service[webui]', :delayed unless node['redborder']['leader_configuring']
+      notifies :restart, 'service[rb-workers]', :delayed unless node['redborder']['leader_configuring']
+    end
+
     template '/var/www/rb-rails/config/plugins_config.yml' do
       source 'plugins_config.yml.erb'
       owner user
@@ -601,6 +624,23 @@ action :add do
       recursive true
     end
 
+    # Under /var/www the logs get httpd_sys_content_t, which logrotate (in
+    # logrotate_t) cannot remove: it then fails before rotating them and they
+    # grow without limit. var_log_t can be written by the webui and the
+    # workers (they run in init_t, which cannot write httpd_log_t) and
+    # rotated by logrotate. The rule is changed where 7.3.2 set httpd_log_t.
+    log_fcontext = '/var/www/rb-rails/log(/.*)?'
+    execute 'selinux_fcontext_webui_logs' do
+      command "semanage fcontext -m -t var_log_t '#{log_fcontext}' || semanage fcontext -a -t var_log_t '#{log_fcontext}'"
+      only_if 'selinuxenabled'
+      not_if "semanage fcontext -l -C | grep -F '#{log_fcontext}' | grep -q ':var_log_t:'"
+    end
+
+    execute 'selinux_restorecon_webui_logs' do
+      command 'restorecon -R /var/www/rb-rails/log'
+      only_if 'selinuxenabled && [ -n "$(restorecon -Rn -v /var/www/rb-rails/log)" ]'
+    end
+
     # DASHBOARDS
     directory '/var/www/rb-rails/files/dashboards' do
       owner user
@@ -698,6 +738,12 @@ action :add do
       user 'root'
       group 'root'
       action :nothing
+      # It only runs after an install or an update of redborder-webui: the
+      # running webui (code and asset manifest) and workers are the previous
+      # ones until restarted. The config templates do not change on updates
+      # anymore (the package keeps them), so nothing else restarts them.
+      notifies :restart, 'service[webui]', :delayed unless node['redborder']['leader_configuring']
+      notifies :restart, 'service[rb-workers]', :delayed unless node['redborder']['leader_configuring']
     end
 
     bash 'redBorder_generate_server_key' do

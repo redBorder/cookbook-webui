@@ -1,6 +1,34 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.4.0
+
+  - Miguel Negrón
+    - [523a83c] Merge pull request #158 from redBorder/improvement/#27847_ti_redis
+  - manegron
+    - [22ccb52] Write the Redis config of the webui
+
+## 7.3.4
+
+  - Miguel Negrón
+    - [87a78e4] Merge pull request #157 from redBorder/bugfix/#27837_restart_after_update
+  - manegron
+    - [87a78e4] Restart the webui and the workers after an update of redborder-webui
+
+## 7.3.3
+
+  - Miguel Negrón
+    - [51ea189] Merge pull request #155 from redBorder/bugfix/#27818_webui_logs_var_log_t
+  - manegron
+    - [51ea189] Label the webui logs as var_log_t: the webui cannot write httpd_log_t
+
+## 7.3.2
+
+  - Miguel Negrón
+    - [82f55ac] Merge pull request #154 from redBorder/bugfix/#27818_webui_logs_selinux_label
+  - manegron
+    - [82f55ac] Label the webui logs as httpd_log_t so logrotate can rotate them
+
 ## 7.3.1
 
   - Miguel Negrón
