@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.4.3
+
+  - Miguel Negrón
+    - [94130ea] Merge pull request #161 from redBorder/improvement/#27985_pin_ci_tools
+  - manegron
+    - [b134712] Pin the CI tools and restrict the workflow token
+
 ## 7.4.2
 
   - Miguel Negrón
