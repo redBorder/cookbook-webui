@@ -874,11 +874,7 @@ action :add_webui_conf_nginx do
     routes = local_routes()
     cdomain = new_resource.cdomain
 
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, enable: true
-      action :nothing
-    end
+    declare_nginx_service
 
     template '/etc/nginx/conf.d/webui.conf' do
       source 'webui.conf.erb'
@@ -910,11 +906,7 @@ action :configure_certs do
   begin
     cdomain = new_resource.cdomain
 
-    service 'nginx' do
-      service_name 'nginx'
-      supports status: true, reload: true, restart: true, enable: true
-      action :nothing
-    end
+    declare_nginx_service
 
     webui_crt, webui_key = nil
     webui_external_json_cert = nginx_certs('webui_external')
