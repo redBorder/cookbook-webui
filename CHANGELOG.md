@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.6.0
+
+  - Miguel Negrón
+    - [e6a0531] Merge pull request #168 from redBorder/improvement/#28045_maintenance_mode
+  - manegron
+    - [35d8b30] Include the maintenance mode files in the webui vhost
+
 ## 7.5.0
 
   - Miguel Negrón

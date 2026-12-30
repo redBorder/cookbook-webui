@@ -880,6 +880,14 @@ action :add_webui_conf_nginx do
 
     declare_nginx_service
 
+    # Maintenance mode of the webui: rbcli maintenance on writes its files here and reloads nginx,
+    # off deletes them. Empty, the webui vhost works as always
+    directory '/etc/nginx/maintenance.d' do
+      owner 'root'
+      group 'root'
+      mode '0755'
+    end
+
     template '/etc/nginx/conf.d/webui.conf' do
       source 'webui.conf.erb'
       owner 'nginx'
