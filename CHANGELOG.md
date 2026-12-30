@@ -1,6 +1,20 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.4.2
+
+  - Miguel Negrón
+    - [776c42e] Merge pull request #160 from redBorder/bugfix/#27945_clean_sprockets_cache
+  - manegron
+    - [fc3271e] Remove the Sprockets cache before precompiling the assets of an update
+
+## 7.4.1
+
+  - Miguel Negrón
+    - [fc53024] Merge pull request #159 from redBorder/bugfix/#27878_single_manager_without_sentinel
+  - manegron
+    - [5a1453a] Write the Redis Sentinels only with more than one Redis
+
 ## 7.4.0
 
   - Miguel Negrón

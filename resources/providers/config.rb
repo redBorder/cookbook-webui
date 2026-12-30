@@ -721,8 +721,12 @@ action :add do
     # (e.g. log/error.log on a manager that has just joined the cluster)
     bash 'clean_assets' do
       ignore_failure false
+      # The Sprockets cache goes too: it does not know that the i18n-js bundle
+      # (//= require i18n/translations) depends on the locale files, so it kept
+      # the JS translations of an older version ("missing translation")
       code <<-EOH
         #{execute_rake_task('assets:clean[0]', 'install-redborder-assets.log', '/root', { 'RAILS_ENV' => 'production' })}
+        rm -rf /var/www/rb-rails/tmp/cache/assets
         chown #{user}:#{group} /var/www/rb-rails/log/*.log
       EOH
       user 'root'
