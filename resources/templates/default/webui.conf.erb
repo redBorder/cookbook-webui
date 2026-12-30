@@ -46,6 +46,11 @@ server {
     
     error_page 504 = /504;
 
+    # Maintenance mode (rbcli maintenance on|off): while it is on, the files of this directory
+    # answer 503 with a maintenance page (JSON for the API) to every request but the ones of the
+    # administrator (cookie set by the URL that rbcli prints). Empty when it is off
+    include /etc/nginx/maintenance.d/*.conf;
+
     # Precompiled Rails assets carry a digest in their filename, so the URL
     # changes whenever the content does: cache them in nginx and let browsers
     # keep them for a year instead of hitting the webui on every page load.
