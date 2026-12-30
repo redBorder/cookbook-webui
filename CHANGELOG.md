@@ -1,6 +1,14 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.5.0
+
+  - Miguel Negrón
+    - [d695211] Merge pull request #156 from redBorder/improvement/#27279_harden_TLS_configuration_of_the_http2k_nginxvhost
+  - Juan Soto
+    - [c341639] Inherit the TLS protocols and ciphers of the webui vhost from nginx.conf
+    - [fbc0c72] Share the nginx service of the run so the webui vhost and certs do not restart it separately
+
 ## 7.4.5
 
   - Miguel Negrón
