@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.4.4
+
+  - Miguel Negrón
+    - [b8ce145] Merge pull request #166 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [24252eb] Update the pinned actions to their Node 24 versions
+
 ## 7.4.3
 
   - Miguel Negrón
