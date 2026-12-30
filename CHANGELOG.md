@@ -1,6 +1,41 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.4.5
+
+  - Miguel Negrón
+    - [fdcf7f6] Merge pull request #167 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [3e7385f] Add the cookbook dependencies and the installed packages to the SBOM
+
+## 7.4.4
+
+  - Miguel Negrón
+    - [b8ce145] Merge pull request #166 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [24252eb] Update the pinned actions to their Node 24 versions
+
+## 7.4.3
+
+  - Miguel Negrón
+    - [94130ea] Merge pull request #161 from redBorder/improvement/#27985_pin_ci_tools
+  - manegron
+    - [b134712] Pin the CI tools and restrict the workflow token
+
+## 7.4.2
+
+  - Miguel Negrón
+    - [776c42e] Merge pull request #160 from redBorder/bugfix/#27945_clean_sprockets_cache
+  - manegron
+    - [fc3271e] Remove the Sprockets cache before precompiling the assets of an update
+
+## 7.4.1
+
+  - Miguel Negrón
+    - [fc53024] Merge pull request #159 from redBorder/bugfix/#27878_single_manager_without_sentinel
+  - manegron
+    - [5a1453a] Write the Redis Sentinels only with more than one Redis
+
 ## 7.4.0
 
   - Miguel Negrón
