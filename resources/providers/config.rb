@@ -1,6 +1,7 @@
 # Cookbook:: webui
 # Provider:: config
 
+include Nginx::ManagedCerts
 include Webui::Helper
 
 action :add do
@@ -929,7 +930,7 @@ action :configure_certs do
     end
 
     unless webui_crt && webui_key
-      webui_json_cert = nginx_certs('webui', cdomain)
+      webui_json_cert = managed_cert('webui', cdomain)
       webui_crt = webui_json_cert['webui_crt']
       webui_key = webui_json_cert['webui_key']
     end
