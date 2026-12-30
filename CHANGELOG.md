@@ -1,6 +1,13 @@
 cookbook-webui CHANGELOG
 ===============
 
+## 7.4.5
+
+  - Miguel Negrón
+    - [fdcf7f6] Merge pull request #167 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [3e7385f] Add the cookbook dependencies and the installed packages to the SBOM
+
 ## 7.4.4
 
   - Miguel Negrón
